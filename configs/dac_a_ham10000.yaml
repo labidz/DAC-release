@@ -1,0 +1,39 @@
+# DAC-A on HAM10000 — primary configuration reported in the paper
+# EfficientNet-B3 (CNN) + DINOv2-small (ViT)
+# Reproduces Table 1: Acc=93.74%, AUC=0.976, Macro-F1=0.921, ECE=0.031
+
+experiment:
+  name: "DAC-A_HAM10000"
+  seed: 42
+
+dataset:
+  name: "ham10000"
+  root: "data/ham10000"        # update to your local path
+  img_size: 224
+  batch_size: 32
+  num_workers: 4
+
+model:
+  cnn_backbone: "efficientnet_b3"
+  vit_backbone: "vit_small_patch14_dinov2.lvd142m"
+  pretrained: true
+  prototype_dim: 512
+  ema_momentum: 0.99
+  num_classes: 7
+
+loss:
+  lambda1: 0.4     # L_ECE weight
+  lambda2: 0.1     # L_rel weight
+  lambda3: 0.05    # L_div weight
+  n_bins: 10
+  eta: 0.1
+
+training:
+  max_epochs: 30
+  lr: 1.0e-4
+  weight_decay: 0.01
+  patience: 6
+  warmup_epochs: 3
+
+output:
+  save_dir: "checkpoints/dac_a_ham10000"

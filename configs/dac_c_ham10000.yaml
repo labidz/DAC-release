@@ -1,0 +1,39 @@
+# DAC-C backbone generalisation — Table 4 in the paper
+# MaxViT-T (CNN-side) + Swin-B (ViT-side)
+# Reproduces: Acc=94.11%, ΔAcc=+4.24 pp over average-fusion baseline
+
+experiment:
+  name: "DAC-C_HAM10000"
+  seed: 42
+
+dataset:
+  name: "ham10000"
+  root: "data/ham10000"
+  img_size: 224
+  batch_size: 32
+  num_workers: 4
+
+model:
+  cnn_backbone: "maxvit_tiny_tf_224"
+  vit_backbone: "swin_base_patch4_window7_224"
+  pretrained: true
+  prototype_dim: 512
+  ema_momentum: 0.99
+  num_classes: 7
+
+loss:
+  lambda1: 0.4
+  lambda2: 0.1
+  lambda3: 0.05
+  n_bins: 10
+  eta: 0.1
+
+training:
+  max_epochs: 30
+  lr: 1.0e-4
+  weight_decay: 0.01
+  patience: 6
+  warmup_epochs: 3
+
+output:
+  save_dir: "checkpoints/dac_c_ham10000"

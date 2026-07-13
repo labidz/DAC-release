@@ -1,0 +1,38 @@
+# DAC-A on Kermany Retinal OCT — primary configuration
+# Reproduces Table 2: Acc=98.30%, AUC=0.997, Macro-F1=0.982, ECE=0.018
+
+experiment:
+  name: "DAC-A_Kermany"
+  seed: 42
+
+dataset:
+  name: "kermany"
+  root: "data/kermany"         # update to your local path
+  img_size: 224
+  batch_size: 32
+  num_workers: 4
+
+model:
+  cnn_backbone: "efficientnet_b3"
+  vit_backbone: "vit_small_patch14_dinov2.lvd142m"
+  pretrained: true
+  prototype_dim: 512
+  ema_momentum: 0.99
+  num_classes: 4
+
+loss:
+  lambda1: 0.4
+  lambda2: 0.1
+  lambda3: 0.05
+  n_bins: 10
+  eta: 0.1
+
+training:
+  max_epochs: 30
+  lr: 1.0e-4
+  weight_decay: 0.01
+  patience: 6
+  warmup_epochs: 3
+
+output:
+  save_dir: "checkpoints/dac_a_kermany"

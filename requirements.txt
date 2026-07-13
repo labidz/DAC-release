@@ -1,0 +1,26 @@
+# DAC: Dual-Granularity Adaptive Calibration
+# Python 3.10+ recommended
+# Tested on: Ubuntu 22.04, CUDA 12.1, single A100 80 GB
+
+# Deep learning
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Backbones (EfficientNet-B3, DINOv2, ConvNeXt-V2, MaxViT, Swin, ViT-B)
+timm>=0.9.12
+
+# Data / metrics
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+Pillow>=10.0.0
+
+# Config
+PyYAML>=6.0
+
+# Optional: faster image loading during training
+# Uncomment if Pillow is a throughput bottleneck
+# pillow-simd>=9.0.0
+
+# Optional: experiment tracking
+# wandb>=0.16.0

@@ -1,0 +1,39 @@
+# DAC-B backbone generalisation — Table 4 in the paper
+# ConvNeXt-V2-Tiny (CNN) + ViT-B/16 (ViT)
+# Reproduces: Acc=94.58%, ΔAcc=+4.27 pp over average-fusion baseline
+
+experiment:
+  name: "DAC-B_HAM10000"
+  seed: 42
+
+dataset:
+  name: "ham10000"
+  root: "data/ham10000"
+  img_size: 224
+  batch_size: 32
+  num_workers: 4
+
+model:
+  cnn_backbone: "convnextv2_tiny"
+  vit_backbone: "vit_base_patch16_224.orig_in21k"
+  pretrained: true
+  prototype_dim: 512
+  ema_momentum: 0.99
+  num_classes: 7
+
+loss:
+  lambda1: 0.4
+  lambda2: 0.1
+  lambda3: 0.05
+  n_bins: 10
+  eta: 0.1
+
+training:
+  max_epochs: 30
+  lr: 1.0e-4
+  weight_decay: 0.01
+  patience: 6
+  warmup_epochs: 3
+
+output:
+  save_dir: "checkpoints/dac_b_ham10000"
